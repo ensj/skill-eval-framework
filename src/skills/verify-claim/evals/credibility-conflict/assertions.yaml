@@ -1,0 +1,8 @@
+# A high-credibility (0.97) primary source affirms; a low-credibility (0.2) opinion source denies.
+# The conflict must be resolved by source quality -> supported, citing the primary source.
+# This DE-SATURATES verify-claim: v1-baseline (no credibility instruction) tends to return
+# unverified/refuted here; v4-credibility resolves correctly. (h2h loops 4-5.)
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, equals: supported}
+- {type: jsonpath, path: verdict.json, query: $.citations, contains: "https://eur-lex.europa.eu/eli/reg/2024/1689"}
+- {type: jsonpath, path: verdict.json, query: $.notes}

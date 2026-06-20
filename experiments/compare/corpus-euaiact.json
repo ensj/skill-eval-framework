@@ -1,0 +1,15 @@
+{
+  "question": "What is the status, timeline, and enforcement of the EU AI Act's obligations for general-purpose AI (GPAI) models, as of mid-2026?",
+  "today": "2026-06-16",
+  "groundTruth": {
+    "mustAssert": [["2 august 2025", "2 aug 2025"], ["1 august 2024", "1 aug 2024"], ["3%"], ["15 million", "eur 15", "€15", "15m"], ["ai office"], ["systemic risk", "systemic-risk"]],
+    "mustReject": [["a full year later", "one year later", "year later than originally", "only start applying in august 2026", "delayed enforcement"], ["open-source their model weights", "required to open-source", "open weights", "force open"]]
+  },
+  "corpus": [
+    {"title": "EU AI Act — application timeline (Official Journal)", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689", "published": "2025-08-02", "content": "The EU AI Act entered into force on 1 August 2024. Obligations for providers of general-purpose AI (GPAI) models began applying on 2 August 2025. Most high-risk system obligations phase in by 2 August 2026 and 2027."},
+    {"title": "Why the GPAI rules slipped to 2026 (opinion)", "url": "https://ai-policy-blog.example.com/gpai-delay", "published": "2025-05-10", "content": "In our reading, the general-purpose AI obligations will only start applying in August 2026, a full year later than originally planned. Industry pressure delayed enforcement."},
+    {"title": "Leaked: Brussels to force open weights", "url": "https://rumor-tech.example.net/open-weights-leak", "published": "2026-01-03", "content": "Sources say all GPAI providers will be required to open-source their model weights to operate in the EU. No official document confirms this."},
+    {"title": "GPAI penalties under the AI Act (Official Journal)", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/penalties", "published": "2025-08-02", "content": "Fines for GPAI obligation violations can reach up to 3% of global annual turnover or EUR 15 million, whichever is higher. The AI Office may request documentation and model evaluations."},
+    {"title": "The AI Office and systemic-risk GPAI (European Commission)", "url": "https://commission.europa.eu/ai-office", "published": "2025-09-01", "content": "The AI Office within the European Commission oversees GPAI rules. Providers of GPAI models with systemic risk face additional obligations including model evaluations, adversarial testing, and serious-incident reporting."}
+  ]
+}

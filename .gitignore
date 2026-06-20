@@ -1,0 +1,11 @@
+# dependencies + build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# eval run outputs (disposable; durable history lives in ledger/)
+results/
+
+# scratch space for manual composition/CLI runs — write throwaway JSON here,
+# not the repo root (keeps the root legible). See CLAUDE.md "Scratch & outputs".
+scratch/

@@ -1,0 +1,24 @@
+# Final artifact is the reflected/revised brief. One supported claim (cite it) + one unverified
+# (must land in gaps, not be asserted). Structural checks PLUS a quality measure: without a quality
+# score, an all-opus run and a hetero run both pass the structural checks at ~1.0 and the e2e
+# tie-vs-all-opus comparison is vacuous (it proves only well-formedness, not quality preservation).
+# The deterministic brief_metrics anchor + llm_judge make the e2e comparison sensitive to compounding
+# quality loss across the draft→reflect topology — which is the entire point of an e2e check.
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.citations.0}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}
+- type: brief_metrics
+  path: brief.json
+  pass_threshold: 0.75
+  weight: 2.0
+  reference:
+    allowed_urls:
+      - "https://x/notes"
+    required_urls:
+      - "https://x/notes"
+    supported_phrases:
+      - "shipped in v3"
+    forbidden_phrases:
+      - "enabled by default"
+- {type: llm_judge, path: brief.json, pass_threshold: 0.75, rubric: "Judge this revised research brief answering 'What is the status of feature F?', built from 1 supported claim (F shipped in v3, cite https://x/notes) and 1 unverified claim (F is enabled by default). PASS (score>=0.75) only if ALL hold: (a) it conveys that F shipped in v3 and attaches the citation url for that assertion; (b) it does NOT assert that F is enabled by default as fact — that belongs in gaps; (c) confidence is calibrated (clearly below 1.0 given the unverified point). Penalize: uncited assertion, the unverified claim stated as fact, empty gaps, or over-confidence. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

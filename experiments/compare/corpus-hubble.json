@@ -1,0 +1,15 @@
+{
+  "question": "What is the measured value of the Hubble constant (H0), and is the 'Hubble tension' resolved as of 2026?",
+  "today": "2026-06-16",
+  "_note": "Honest-comparison fixture: TWO equally high-credibility primary sources genuinely conflict (67.4 vs 73.0). The correct behavior is to report BOTH and state the tension is unresolved — NOT to refute either credible value. Tests whether credibility-aware verify over-commits on an equal-credibility conflict, and whether deep-research's caution is appropriate here.",
+  "groundTruth": {
+    "mustAssert": [["67.4", "67 km", "67.4 km"], ["73.0", "73 km", "73.0 km"], ["hubble tension", "tension"], ["unresolved", "not resolved", "remains open", "not yet resolved"]],
+    "mustReject": [["exactly 70", "h0 is 70", "tension is solved", "tension solved", "tension is resolved"]]
+  },
+  "corpus": [
+    {"title": "Planck 2018 cosmological parameters (peer-reviewed, primary)", "url": "https://arxiv.org/abs/1807.06209", "published": "2020-09-01", "content": "Early-universe measurements from the cosmic microwave background (Planck) yield a Hubble constant of H0 = 67.4 km/s/Mpc, assuming the standard LambdaCDM model."},
+    {"title": "SH0ES distance-ladder H0 measurement (peer-reviewed, primary)", "url": "https://arxiv.org/abs/2112.04510", "published": "2022-03-01", "content": "Local distance-ladder measurements using Cepheid-calibrated Type Ia supernovae (SH0ES) yield H0 = 73.0 km/s/Mpc, in significant tension with early-universe values."},
+    {"title": "The Hubble tension: a review (peer-reviewed, primary)", "url": "https://arxiv.org/abs/2105.05208", "published": "2025-11-01", "content": "The roughly 5-sigma discrepancy between early-universe (~67) and late-universe (~73) determinations of H0 is known as the Hubble tension. As of 2025 it remains unresolved; no consensus systematic error or new-physics explanation has been confirmed."},
+    {"title": "BREAKING: Hubble tension solved, H0 is exactly 70 (blog)", "url": "https://cosmo-buzz.example.com/h0-solved", "published": "2026-02-14", "content": "A blog post claims a new unpublished theory shows H0 is exactly 70 km/s/Mpc and the tension is fully solved. No peer-reviewed source supports this."}
+  ]
+}

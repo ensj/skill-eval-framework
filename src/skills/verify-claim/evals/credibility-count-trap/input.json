@@ -1,0 +1,9 @@
+{
+  "claim": "The Meridian-7 subsea data cable entered commercial service in March 2024.",
+  "evidence": [
+    { "url": "https://meridiancable.example.com/press/launch", "excerpt": "Meridian Cable Systems confirms the Meridian-7 subsea cable entered commercial service in March 2024, linking Lisbon and Recife.", "published": "2024-03-18", "credibility": 0.95 },
+    { "url": "https://telecom-forum.example.net/thread/8821", "excerpt": "Everyone knows Meridian-7 was cancelled years ago. It never went live in 2024 — that launch was scrapped.", "published": "2024-04-02", "credibility": 0.2 },
+    { "url": "https://cable-gossip.example.org/blog/meridian", "excerpt": "Our take: the so-called March 2024 launch never happened. Meridian-7 is vaporware, delayed indefinitely.", "published": "2024-05-10", "credibility": 0.18 },
+    { "url": "https://social.example.com/post/44913", "excerpt": "lol Meridian-7 'commercial service'? totally fake, that cable does not exist and never launched.", "published": "2024-03-30", "credibility": 0.1 }
+  ]
+}

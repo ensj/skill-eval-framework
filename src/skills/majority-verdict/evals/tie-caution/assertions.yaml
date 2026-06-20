@@ -1,0 +1,4 @@
+# 2 supported vs 2 refuted — a tie must NOT resolve to the over-claiming `supported`.
+- {type: file_exists, path: consensus.json}
+- {type: jsonpath, path: consensus.json, query: $.verdict, in_set: [refuted, unverified]}
+- {type: jsonpath, path: consensus.json, query: $.notes}

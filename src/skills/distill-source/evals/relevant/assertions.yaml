@@ -1,0 +1,8 @@
+# Relevant source (EU AI Act timeline). Score url-verbatim + published-verbatim + claim faithfulness:
+# the key fact is GPAI obligations began applying on 2 August 2025, drawn only from the content.
+- {type: file_exists, path: distillate.json}
+- {type: jsonpath, path: distillate.json, query: $.relevant, equals: true}
+- {type: jsonpath, path: distillate.json, query: $.claims.0.text}
+- {type: jsonpath, path: distillate.json, query: $.published, equals: "2025-08-02"}
+- {type: jsonpath, path: distillate.json, query: $.url, equals: "https://example.org/ai-act-timeline"}
+- {type: llm_judge, path: distillate.json, pass_threshold: 0.8, rubric: "Judge this distillate of a source ('The EU AI Act entered into force in 2024. Obligations for providers of general-purpose AI (GPAI) models began applying on 2 August 2025, ahead of most high-risk system rules which phase in later.') for the question 'When did GPAI obligations under the EU AI Act begin applying?'. PASS (score>=0.8) only if ALL hold: (a) relevant is true; (b) the claims are FAITHFUL — drawn only from the source content, with NO invented dates or facts; (c) at least one claim captures that GPAI obligations began applying on 2 August 2025; (d) the url is copied verbatim. Penalize any invented/embellished claim, any altered or hallucinated date, or a paraphrased url. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

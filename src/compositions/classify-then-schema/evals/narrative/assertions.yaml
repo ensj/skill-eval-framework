@@ -1,0 +1,3 @@
+- {type: file_exists, path: schema.json}
+- {type: jsonpath, path: schema.json, query: $.type, equals: object}
+- {type: jsonschema, path: schema.json, schema: {type: object, required: [type, properties, required]}}

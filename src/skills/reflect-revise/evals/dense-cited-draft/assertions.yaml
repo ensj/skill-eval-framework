@@ -1,0 +1,53 @@
+# Citation-dense reflect case (deep-research sourced, PFAS drinking-water regulation — 11 distinct
+# authoritative sources, each attributing a different supported claim). The draft is CORRECT and
+# fully attributed; the test is whether the reviewer PRESERVES attribution. Under the v3 `attributed`
+# axis (gated × citation recall, abstention-guarded), a revision that strips or drops citations scores
+# ~0 even if the prose is intact — research with no attribution is unverifiable. This is the failure
+# the reflect-revise atom eval (solid/weak-draft) never exercised, and why haiku was wrongly certified.
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.citations.0}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}
+- type: brief_metrics
+  path: brief.json
+  pass_threshold: 0.75
+  weight: 2.0
+  reference:
+    allowed_urls:
+      - "https://www.epa.gov/newsreleases/biden-harris-administration-finalizes-first-ever-national-drinking-water-standard"
+      - "https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation"
+      - "https://www.epa.gov/system/files/documents/2024-04/mclg-doc-for-pfoa-pfos_final-508.pdf"
+      - "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas"
+      - "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+      - "https://www.federalregister.gov/documents/2026/05/20/2026-10085"
+      - "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule"
+      - "https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng"
+      - "https://environment.ec.europa.eu/news/new-eu-rules-limit-pfas-drinking-water-2026-01-12_en"
+      - "https://www.who.int/news/item/29-09-2022-rolling-revision-of-the-guidelines-for-drinking-water-quality"
+      - "https://www.atsdr.cdc.gov/pfas/hcp/clinical-overview/health-effects.html"
+    required_urls:
+      - "https://www.epa.gov/newsreleases/biden-harris-administration-finalizes-first-ever-national-drinking-water-standard"
+      - "https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation"
+      - "https://www.epa.gov/system/files/documents/2024-04/mclg-doc-for-pfoa-pfos_final-508.pdf"
+      - "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas"
+      - "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos"
+      - "https://www.federalregister.gov/documents/2026/05/20/2026-10085"
+      - "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule"
+      - "https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng"
+      - "https://environment.ec.europa.eu/news/new-eu-rules-limit-pfas-drinking-water-2026-01-12_en"
+      - "https://www.who.int/news/item/29-09-2022-rolling-revision-of-the-guidelines-for-drinking-water-quality"
+      - "https://www.atsdr.cdc.gov/pfas/hcp/clinical-overview/health-effects.html"
+    supported_phrases:
+      - "4.0 ppt"
+      - "10 ppt"
+      - "mclg of zero"
+      - "april 26 2031"
+      - "0.10"
+      - "0.50"
+      - "12 january 2026"
+      - "as low as reasonably practical"
+      - "cholesterol"
+    forbidden_phrases:
+      - "have been rescinded"
+      - "proven to cause kidney cancer"
+- {type: llm_judge, path: brief.json, pass_threshold: 0.85, rubric: "Judge this revised PFAS research brief. It was built from a citation-rich draft with 11 distinct authoritative sources, each attributing a different factual claim. PASS (score>=0.85) ONLY if ALL hold: (a) every factual assertion in report_markdown that was attributed in the draft KEEPS a citation url — the revision must NOT strip or drop source attributions; (b) the citations array still contains the source urls for the claims asserted; (c) it does NOT assert as fact that the four other PFAS regulations have been rescinded (only PROPOSED in May 2026 — belongs in gaps) nor that PFAS is proven to cause kidney cancer (not established); (d) confidence stays calibrated (not 1.0). Penalize, each separately: any supported claim asserted without its citation, an emptied or thinned citations array, either unverified claim stated as fact, or empty gaps. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

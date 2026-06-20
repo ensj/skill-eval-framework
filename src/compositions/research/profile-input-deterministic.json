@@ -1,0 +1,34 @@
+{
+  "contract_id": "research",
+  "effectiveness_fn": "quality_per_cost",
+  "methods": [
+    {
+      "method": "research-lean-linear",
+      "tags": {
+        "contract": "research",
+        "model": "haiku",
+        "instrument": "deterministic-brief-metrics"
+      },
+      "quality_mean": 0.77,
+      "quality_stdev": 0.27080128015453203,
+      "cost_agents": 1,
+      "cost_tokens": 1157.8333333333333,
+      "cost_usd": 0.0033211666666666667,
+      "runs": 6
+    },
+    {
+      "method": "research-orchestration",
+      "tags": {
+        "contract": "research",
+        "model": "haiku",
+        "instrument": "deterministic-brief-metrics"
+      },
+      "quality_mean": 0.9541666666666666,
+      "quality_stdev": 0.06833841444523636,
+      "cost_agents": 9,
+      "cost_tokens": 4255,
+      "cost_usd": 0.010057000000000002,
+      "runs": 6
+    }
+  ]
+}

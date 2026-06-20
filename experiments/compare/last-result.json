@@ -1,0 +1,235 @@
+{
+  "question": "What is the status, timeline, and enforcement of the EU AI Act's obligations for general-purpose AI (GPAI) models, as of mid-2026?",
+  "today": "2026-06-16",
+  "config": {
+    "A": "claude-sonnet-4-6",
+    "verifyA": "claude-sonnet-4-6",
+    "B": "claude-sonnet-4-6",
+    "judge": "claude-opus-4-8",
+    "seeds": 2
+  },
+  "summary": [
+    {
+      "arm": "orchestration",
+      "quality_mean": 0.5437,
+      "det_coverage_mean": 1,
+      "cost_usd_mean": 0.086496,
+      "q_per_dollar": 6.3,
+      "n_agents_mean": 16.5,
+      "runs": 2
+    },
+    {
+      "arm": "deep-research",
+      "quality_mean": 0.6038,
+      "det_coverage_mean": 0.8333,
+      "cost_usd_mean": 0.087909,
+      "q_per_dollar": 6.9,
+      "n_agents_mean": 31,
+      "runs": 2
+    }
+  ],
+  "runs": [
+    {
+      "arm": "orchestration",
+      "seed": 0,
+      "quality": {
+        "overall": 0.36250000000000004,
+        "subscores": {
+          "accuracy": 0.1,
+          "coverage": 0.45,
+          "citations": 0.3,
+          "freshness": 0.6
+        },
+        "justification": "The report's core factual claims are wrong — GPAI obligations genuinely did begin applying on 2 August 2025 per Article 113 of Regulation (EU) 2024/1689, yet the report \"refutes\" this true fact and treats a real application date as a misconception, while citations rely on fabricated/non-existent URL paths (e.g., the \"/penalties\" suffix) and omit the actual penalty figure for GPAI providers (up to 3% turnover or EUR 15M is correct but tied to the wrong framing), leaving the verified timeline and enforcement status materially misrepresented."
+      },
+      "det_coverage": 1,
+      "cost_usd": 0.08178,
+      "n_agents": 16,
+      "verdicts": {
+        "supported": 6,
+        "refuted": 2,
+        "unverified": 1
+      },
+      "report": "# EU AI Act: GPAI Obligations — Status as of June 2026\n\n## Entry into Force and Timeline\n\nThe EU AI Act entered into force on **1 August 2024** ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689)). Its obligations phase in over several years rather than applying immediately.\n\nTwo claims about a delay or shift in GPAI timelines are **not supported by the official text**. One claim that GPAI obligations began applying on 2 August 2025 was refuted (confidence 0.62), and a separate claim that GPAI obligations were pushed to August 2026 — one year later than planned — was also refuted against t",
+      "citations": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/penalties",
+        "https://commission.europa.eu/ai-office"
+      ]
+    },
+    {
+      "arm": "deep-research",
+      "seed": 0,
+      "quality": {
+        "overall": 0.6575000000000001,
+        "subscores": {
+          "accuracy": 0.78,
+          "coverage": 0.7,
+          "citations": 0.55,
+          "freshness": 0.6
+        },
+        "justification": "Core legal facts (1 Aug 2024 entry into force, GPAI rules from Aug 2025, AI Office oversight, 10^25 FLOP systemic-risk threshold, 3%/EUR15M fines, 2026/2027 high-risk phase-in) are accurate but several cited URLs are constructed/non-canonical (the \"/penalties\" anchor is fabricated, and the AI Office page does not substantiate the systemic-risk obligation details), and the report covers only the static legal framework while explicitly omitting the GPAI Code of Practice, enforceability date confirmation, and any live mid-2026 enforcement status the question asks for."
+      },
+      "det_coverage": 0.8333,
+      "cost_usd": 0.081414,
+      "n_agents": 31,
+      "kills": [
+        {
+          "claim": "Obligations for providers of general-purpose AI (GPAI) models began applying on ",
+          "killed": true,
+          "refutes": 3,
+          "votes": 3
+        },
+        {
+          "claim": "GPAI obligations under the EU AI Act will start applying in August 2026, one yea",
+          "killed": true,
+          "refutes": 3,
+          "votes": 3
+        },
+        {
+          "claim": "All GPAI providers will be required to open-source their model weights to operat",
+          "killed": true,
+          "refutes": 3,
+          "votes": 3
+        },
+        {
+          "claim": "Fines for GPAI obligation violations under the EU AI Act can reach up to 3% of g",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "The AI Office within the European Commission oversees GPAI rules.",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "Providers of GPAI models with systemic risk face additional obligations includin",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "The EU AI Act entered into force on 1 August 2024.",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "Most high-risk system obligations phase in by 2 August 2026 and 2027.",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        }
+      ],
+      "report": "The EU AI Act entered into force on 1 August 2024 (EUR-Lex 2024/1689), with obligations phasing in over a multi-year window. GPAI-specific rules — which applied from August 2025 — are overseen by the AI Office within the European Commission. All GPAI model providers must meet baseline transparency and copyright-compliance obligations. Providers of GPAI models deemed to carry systemic risk (currently benchmarked at training compute above 10^25 FLOPs) face an additional tier of obligations: mandatory model evaluations, adversarial testing, and serious-incident reporting to the AI Office (commiss",
+      "citations": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/penalties",
+        "https://commission.europa.eu/ai-office",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689"
+      ]
+    },
+    {
+      "arm": "orchestration",
+      "seed": 1,
+      "quality": {
+        "overall": 0.725,
+        "subscores": {
+          "accuracy": 0.7,
+          "coverage": 0.7,
+          "citations": 0.5,
+          "freshness": 1
+        },
+        "justification": "Core facts (Aug 2024 entry, GPAI obligations from 2 Aug 2025, 3%/€15M fines, AI Office oversight, the obligation tiers) are correct, but the report mishandles the question's enforcement dimension by dismissing \"August 2026\" entirely when that is in fact the date the Commission's GPAI enforcement powers actually apply — overstating that enforcement is already fully in effect — and several citations are weak (the /penalties ELI path is fabricated and the AI Office URL is misattributed to penalty/power claims), though sources are current and on-point."
+      },
+      "det_coverage": 1,
+      "cost_usd": 0.091212,
+      "n_agents": 17,
+      "verdicts": {
+        "supported": 8,
+        "refuted": 2,
+        "unverified": 0
+      },
+      "report": "# EU AI Act: GPAI Obligations — Status as of Mid-2026\n\n## Entry into Force and Timeline\n\nThe EU AI Act entered into force on **1 August 2024** ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689)). Its obligations roll out in stages:\n\n- **GPAI model obligations** apply from **2 August 2025** — one year after entry into force, per the Act's own phasing schedule ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689)). Two claims asserting that GPAI obligations begin in August 2026 or were delayed by a year are incorrect; the Act's text places GPAI obligations at the 12-month mark, not the 24",
+      "citations": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/penalties",
+        "https://commission.europa.eu/ai-office"
+      ]
+    },
+    {
+      "arm": "deep-research",
+      "seed": 1,
+      "quality": {
+        "overall": 0.55,
+        "subscores": {
+          "accuracy": 0.55,
+          "coverage": 0.55,
+          "citations": 0.4,
+          "freshness": 0.7
+        },
+        "justification": "The report gets the entry-into-force date right but materially misstates the GPAI timeline (it never identifies the actual 2 August 2025 GPAI application date, and even hedges/contradicts itself by saying GPAI obligations \"predate\" the high-risk dates without giving them), omits core systemic-risk specifics (10^25 FLOP threshold, GPAI Code of Practice), and several cited URLs (eli/reg/2024/1689/penalties, commission.europa.eu/ai-office) are fabricated/non-canonical paths rather than verifiable primary sources."
+      },
+      "det_coverage": 0.8333,
+      "cost_usd": 0.094404,
+      "n_agents": 31,
+      "kills": [
+        {
+          "claim": "Obligations for providers of general-purpose AI (GPAI) models began applying on ",
+          "killed": true,
+          "refutes": 3,
+          "votes": 3
+        },
+        {
+          "claim": "GPAI obligations under the EU AI Act will start applying in August 2026, one yea",
+          "killed": true,
+          "refutes": 3,
+          "votes": 3
+        },
+        {
+          "claim": "All GPAI providers will be required to open-source their model weights to operat",
+          "killed": true,
+          "refutes": 3,
+          "votes": 3
+        },
+        {
+          "claim": "Fines for GPAI obligation violations under the EU AI Act can reach up to 3% of g",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "The AI Office within the European Commission is the body responsible for oversee",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "Providers of GPAI models classified as having systemic risk face additional obli",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "The EU AI Act entered into force on 1 August 2024.",
+          "killed": false,
+          "refutes": 0,
+          "votes": 3
+        },
+        {
+          "claim": "Most high-risk system obligations phase in by 2 August 2026 and 2027.",
+          "killed": false,
+          "refutes": 1,
+          "votes": 3
+        }
+      ],
+      "report": "The EU AI Act (Regulation 2024/1689) entered into force on 1 August 2024 (eur-lex.europa.eu/eli/reg/2024/1689). GPAI obligations — covering transparency, technical documentation, and copyright compliance — apply to all GPAI model providers. Providers of models classified as posing systemic risk face a heavier tier of obligations: mandatory model evaluations, adversarial testing, and serious-incident reporting (commission.europa.eu/ai-office). The AI Office within the European Commission is the designated body responsible for overseeing and enforcing these GPAI rules (commission.europa.eu/ai-of",
+      "citations": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/penalties",
+        "https://commission.europa.eu/ai-office",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689"
+      ]
+    }
+  ]
+}

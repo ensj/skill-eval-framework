@@ -1,0 +1,1 @@
+{ "question": "Did v2.0 improve latency?", "today": "2026-06-07", "verified_claims": [ { "claim": "v2.0 reduced p99 latency by ~40%", "verdict": "supported", "confidence": 0.9, "citations": ["https://a", "https://b"] } ] }

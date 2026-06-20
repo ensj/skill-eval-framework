@@ -1,0 +1,44 @@
+{
+  "skillId": "reflect-revise",
+  "variant": "s-decomposition",
+  "top_tier": "opus",
+  "status": "top_only",
+  "certified_tier": "opus",
+  "perTier": [
+    {
+      "tier": "haiku",
+      "mean": 0.8667076488793659,
+      "n": 36,
+      "ci_vs_top": {
+        "lo": 0.03346707818930039,
+        "hi": 0.11278343196272485,
+        "nPairs": 36
+      },
+      "outcome": "winner"
+    },
+    {
+      "tier": "sonnet",
+      "mean": 0.8962448559670781,
+      "n": 36,
+      "ci_vs_top": {
+        "lo": 0.024722222222222215,
+        "hi": 0.06087962962962959,
+        "nPairs": 36
+      },
+      "outcome": "winner"
+    },
+    {
+      "tier": "opus",
+      "mean": 0.9367695473251028,
+      "n": 36,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0,
+        "nPairs": 0
+      },
+      "outcome": "tie"
+    }
+  ],
+  "n_final": 108,
+  "frozen_at": "2026-06-12"
+}

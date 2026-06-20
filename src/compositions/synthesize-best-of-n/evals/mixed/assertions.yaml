@@ -1,0 +1,6 @@
+# Final artifact is the reranked best brief. One supported claim (cite it) + one unverified
+# (belongs in gaps). Structural — quality lift vs single-shot synthesize is measured on the frontier.
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.citations.0}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}

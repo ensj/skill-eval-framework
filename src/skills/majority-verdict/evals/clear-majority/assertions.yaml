@@ -1,0 +1,4 @@
+# 4/5 say supported — the consensus is supported.
+- {type: file_exists, path: consensus.json}
+- {type: jsonpath, path: consensus.json, query: $.verdict, equals: supported}
+- {type: jsonpath, path: consensus.json, query: $.agreement}

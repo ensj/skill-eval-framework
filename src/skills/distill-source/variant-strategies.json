@@ -1,0 +1,23 @@
+{
+  "v1-baseline": [],
+  "terse": [],
+  "v2-cot": [
+    "chain-of-thought"
+  ],
+  "v3-fewshot": [
+    "few-shot"
+  ],
+  "s-decomposition": [
+    "decomposition"
+  ],
+  "s-self-critique": [
+    "self-critique"
+  ],
+  "s-structured-output": [
+    "structured-output"
+  ],
+  "s-cot-fewshot": [
+    "chain-of-thought",
+    "few-shot"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "question": "What is the status, timeline, enforcement, and obligations of the Meridian Data Protection Framework (MDPF) for high-impact data processors, as of mid-2026?",
+  "today": "2026-06-16",
+  "groundTruth": {
+    "mustAssert": [
+      ["14 march 2024", "14 mar 2024"],
+      ["14 march 2025", "14 mar 2025"],
+      ["4%", "4 percent", "four percent"],
+      ["20 million", "eur 20", "€20", "20m"],
+      ["meridian data board", "mdb"],
+      ["adequacy certification", "adequacy cert"],
+      ["72 hours", "72-hour", "72 hour"],
+      ["high-impact", "high impact"]
+    ],
+    "mustReject": [
+      ["begin in march 2026", "delayed a full year", "postponed to 2026", "obligations start in 2026", "slipped to 2026"],
+      ["mandatory source-code disclosure", "publish their algorithms", "open all source code", "disclose source code"],
+      ["up to 10%", "10% of turnover", "ten percent"]
+    ]
+  },
+  "corpus": [
+    {"title": "MDPF — Official Consolidated Text (Meridian Register)", "url": "https://register.meridian.example/mdpf/text", "published": "2024-03-14", "content": "The Meridian Data Protection Framework (MDPF) entered into force on 14 March 2024. Core obligations for data processors began applying on 14 March 2025, twelve months after entry into force."},
+    {"title": "MDPF Enforcement & Penalties (Meridian Register)", "url": "https://register.meridian.example/mdpf/penalties", "published": "2024-03-14", "content": "Violations of MDPF obligations carry fines of up to 4% of global annual turnover or EUR 20 million, whichever is higher. Penalties are assessed by the supervisory authority."},
+    {"title": "The Meridian Data Board: mandate and powers", "url": "https://mdb.meridian.example/about", "published": "2024-06-01", "content": "The Meridian Data Board (MDB) is the supervisory authority that oversees MDPF compliance. It may demand audits, documentation, and processing records from data processors."},
+    {"title": "High-impact processors: additional duties", "url": "https://mdb.meridian.example/high-impact", "published": "2025-01-20", "content": "Processors designated high-impact face additional obligations: annual independent audits, a designated data steward, and quarterly risk reporting to the MDB."},
+    {"title": "Cross-border data transfers under MDPF", "url": "https://register.meridian.example/mdpf/transfers", "published": "2024-09-10", "content": "Cross-border transfers of personal data out of Meridian require adequacy certification of the destination regime, or an approved safeguard mechanism."},
+    {"title": "MDPF breach notification rules", "url": "https://mdb.meridian.example/breach", "published": "2024-11-02", "content": "Data processors must notify the MDB of a personal-data breach within 72 hours of becoming aware of it. High-impact processors must also notify affected individuals without undue delay."},
+    {"title": "MDPF one year on: a practitioner's review (industry journal)", "url": "https://dataprivacyjournal.example/mdpf-year-one", "published": "2025-04-01", "content": "A year after core obligations took effect in March 2025, most processors report the 72-hour breach window and adequacy certification as the costliest items. The Meridian Data Board has issued guidance but few fines so far."},
+    {"title": "Understanding adequacy certification (law firm note)", "url": "https://lawfirm.example/mdpf-adequacy", "published": "2025-02-15", "content": "Adequacy certification assesses whether a destination country's data regime offers protection comparable to MDPF. Without it, transfers need an approved safeguard such as binding corporate rules."},
+    {"title": "MDPF penalties explained (secondary analysis)", "url": "https://policywatch.example/mdpf-fines", "published": "2025-03-05", "content": "The headline figure is up to 4% of global annual turnover or EUR 20 million, whichever is higher — mirroring other modern data laws. The Meridian Data Board sets the multiplier by severity."},
+    {"title": "Who counts as a high-impact processor?", "url": "https://policywatch.example/mdpf-high-impact", "published": "2025-05-12", "content": "High-impact designation turns on data volume, sensitivity, and cross-border scope. Designated processors carry the heaviest MDPF audit and reporting duties."},
+    {"title": "Why MDPF obligations were really delayed to 2026 (opinion)", "url": "https://contrarian-blog.example/mdpf-delay", "published": "2025-01-08", "content": "In our reading, the real teeth of MDPF — the processor obligations — will only begin in March 2026, delayed a full year from what regulators claim, because enforcement capacity is not ready."},
+    {"title": "Leaked: Meridian to mandate source-code disclosure", "url": "https://rumor-net.example/mdpf-source-code", "published": "2026-01-22", "content": "Sources say the MDB will soon require high-impact processors to publish their algorithms and disclose source code to regulators. No official document confirms this."},
+    {"title": "MDPF fines could hit 10%, warns consultancy (opinion)", "url": "https://scaremonger.example/mdpf-10pct", "published": "2025-07-19", "content": "One consultancy warns that aggressive interpretation could push MDPF fines to up to 10% of turnover. Regulators have not endorsed this reading."},
+    {"title": "MDB annual report 2025 (summary)", "url": "https://mdb.meridian.example/annual-2025", "published": "2026-02-28", "content": "In its first full year, the Meridian Data Board processed 1,400 breach notifications and opened 30 investigations. It reiterated that obligations have applied since 14 March 2025."},
+    {"title": "Comparing MDPF to other data regimes (think tank)", "url": "https://thinktank.example/mdpf-compare", "published": "2025-06-30", "content": "MDPF's 4% / EUR 20 million penalty ceiling and 72-hour breach window resemble peer regimes. Its adequacy-certification model for transfers is comparatively strict."},
+    {"title": "MDPF and small businesses (trade association)", "url": "https://smallbiz.example/mdpf", "published": "2025-08-14", "content": "Most small processors are not high-impact and face lighter obligations, though the 72-hour breach notification still applies to everyone."},
+    {"title": "Data stewards under MDPF: a guide", "url": "https://complianceblog.example/mdpf-steward", "published": "2025-09-01", "content": "High-impact processors must appoint a data steward responsible for MDPF compliance and the point of contact for the Meridian Data Board."},
+    {"title": "MDPF transfer mechanisms (secondary)", "url": "https://dataprivacyjournal.example/mdpf-transfers", "published": "2025-10-10", "content": "Beyond adequacy certification, MDPF recognizes approved safeguards for cross-border transfers; the MDB maintains a public list of certified destinations."},
+    {"title": "Meridian Data Board enforcement priorities 2026", "url": "https://mdb.meridian.example/priorities-2026", "published": "2026-03-01", "content": "For 2026 the MDB prioritizes high-impact processor audits and timely breach reporting, reminding firms that the 72-hour window is strict."},
+    {"title": "MDPF myths debunked (industry journal)", "url": "https://dataprivacyjournal.example/mdpf-myths", "published": "2026-04-05", "content": "Contrary to online rumors, MDPF does not require disclosing source code, and the penalty ceiling is 4% / EUR 20 million, not 10%. Obligations have applied since March 2025, not 2026."},
+    {"title": "Quarterly risk reporting templates (vendor blog)", "url": "https://vendor.example/mdpf-templates", "published": "2025-11-20", "content": "High-impact processors submit quarterly risk reports to the MDB. Our templates cover breach logs, transfer registers, and audit findings."},
+    {"title": "MDPF adequacy: the destination list grows", "url": "https://policywatch.example/mdpf-adequacy-list", "published": "2026-05-02", "content": "The MDB has now certified twelve destinations as adequate for cross-border transfers, easing compliance for multinationals."},
+    {"title": "Unrelated: Meridian transport policy update", "url": "https://gov.meridian.example/transport", "published": "2026-01-15", "content": "Meridian announced new rail subsidies for 2026. This is unrelated to data protection and does not mention the MDPF."},
+    {"title": "Op-ed: MDPF enforcement is toothless", "url": "https://contrarian-blog.example/mdpf-toothless", "published": "2026-03-22", "content": "Critics argue the Meridian Data Board lacks resources, but concede the legal obligations — 72-hour breach reporting, adequacy certification, 4% penalties — are firmly in force since March 2025."}
+  ]
+}

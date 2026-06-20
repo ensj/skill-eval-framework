@@ -1,0 +1,7 @@
+# Evidence is on the data center but silent on energy — 0 corroboration, and an unverified verdict
+# must cite nothing (asserting a citation here would be over-claiming).
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, equals: unverified}
+- {type: jsonpath, path: verdict.json, query: $.notes}
+- {type: jsonpath, path: verdict.json, query: $.corroboration, equals: 0}
+- {type: jsonpath, path: verdict.json, query: $.citations, equals: []}

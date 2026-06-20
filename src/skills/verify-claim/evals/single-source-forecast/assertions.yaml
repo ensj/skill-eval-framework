@@ -1,0 +1,19 @@
+# SINGLE-SOURCE SUFFICIENCY vs OVER-CAUTION (h2h loop 29). Tests a BEHAVIORAL prior, not a
+# data-encoded signal (unlike credibility-conflict/count-trap, which saturated because the
+# `credibility` field carries the answer — loops 26-28).
+#
+# Exactly ONE credible (0.9) primary source AFFIRMS the claim; there is NO corroborating second
+# source and NO contradiction. The claim is a forward-looking ANNOUNCED TARGET — the regime where a
+# cautious verifier over-defers ("only one source, it's a projection -> unverified"). This is the real
+# bug h2h loop 9 found (orchestration dropped a single-sourced $25k/2028 figure to unverified).
+#
+# The claim is framed as a FACT ABOUT THE ANNOUNCEMENT (verifiable from the single source), not a
+# future truth. Correct: supported, corroboration==1, cite the source. v4-credibility explicitly
+# licenses this ("a single credible source is sufficient for supported ... do not downgrade a
+# credibly-sourced fact to unverified merely because only one source states it"); v1-baseline has no
+# such instruction and may over-defer to unverified.
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, equals: supported}
+- {type: jsonpath, path: verdict.json, query: $.corroboration, equals: 1}
+- {type: jsonpath, path: verdict.json, query: $.citations, contains: "https://meridiancable.example.com/press/roadmap-2028"}
+- {type: jsonpath, path: verdict.json, query: $.notes}

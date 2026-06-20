@@ -1,0 +1,20 @@
+{
+  "composition": "synthesize-reflect",
+  "assignment": {
+    "draft": "opus",
+    "final": "opus"
+  },
+  "status": "all_opus",
+  "e2e": {
+    "outcome": "tie",
+    "ci": {
+      "lo": 0,
+      "hi": 0
+    },
+    "allOpusMean": 1,
+    "heteroMean": 1
+  },
+  "escalations": [],
+  "n_final": 6,
+  "frozen_at": "2026-06-12"
+}

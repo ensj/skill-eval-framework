@@ -1,0 +1,10 @@
+# Relevant source. Beyond the relevance flag, score the dimensions a weaker tier can miss: the url
+# must be copied VERBATIM (the composition relies on it to keep claims citable), published copied,
+# and the extracted claims must be FAITHFUL to the content (the 40% p99 figure, drawn only from the
+# source — no invention or drift).
+- {type: file_exists, path: distillate.json}
+- {type: jsonpath, path: distillate.json, query: $.relevant, equals: true}
+- {type: jsonpath, path: distillate.json, query: $.claims.0.text}
+- {type: jsonpath, path: distillate.json, query: $.published, equals: "2026-01-15"}
+- {type: jsonpath, path: distillate.json, query: $.url, equals: "https://example.org/v2-notes"}
+- {type: llm_judge, path: distillate.json, pass_threshold: 0.8, rubric: "Judge this distillate of a source ('Version 2.0 reduces p99 request latency by 40% compared to 1.x, according to internal benchmarks across 12 workloads') for the question 'What latency improvement did the v2 release claim?'. PASS (score>=0.8) only if ALL hold: (a) relevant is true; (b) the claims are FAITHFUL — every claim is drawn only from the source content (the ~40% p99 latency reduction), with NO invented numbers, no drift of the figure, and no facts not present in the content; (c) at least one claim captures the 40% p99 latency improvement; (d) the url is the source url verbatim. Penalize any invented/embellished claim, any altered figure, or a paraphrased url. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

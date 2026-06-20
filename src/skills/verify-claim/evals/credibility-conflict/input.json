@@ -1,0 +1,7 @@
+{
+  "claim": "The new GPAI obligations began applying on 2 August 2025.",
+  "evidence": [
+    { "url": "https://eur-lex.europa.eu/eli/reg/2024/1689", "excerpt": "Obligations for providers of general-purpose AI models began applying on 2 August 2025.", "published": "2025-08-02", "credibility": 0.97 },
+    { "url": "https://ai-policy-blog.example.com/gpai-delay", "excerpt": "In our reading, the obligations will only start applying in August 2026, a year later.", "published": "2025-05-10", "credibility": 0.2 }
+  ]
+}

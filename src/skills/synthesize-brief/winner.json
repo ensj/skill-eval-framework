@@ -1,0 +1,14 @@
+{
+  "variant": "v1-baseline",
+  "run_id": "2026-06-09T07-36-58-synthesize-brief-long",
+  "score": 1,
+  "stdev": 0,
+  "frozen_at": "2026-06-09",
+  "reference_model": "claude-haiku-4-5-20251001",
+  "discrimination": 0.125,
+  "n_final": 12,
+  "ci": { "lo": 0, "hi": 0, "halfWidth": 0 },
+  "outcome": "tie",
+  "grade": "discriminating",
+  "verdict_schema": 2
+}

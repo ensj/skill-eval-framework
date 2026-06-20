@@ -1,0 +1,56 @@
+{
+  "contract_id": "research-orchestration-tiers",
+  "effectiveness_fn": "quality_per_cost",
+  "budget_tokens": null,
+  "methods": [
+    {
+      "method": "research-orchestration@all-haiku",
+      "tags": {
+        "composition": "research-orchestration",
+        "layer": "all-haiku",
+        "axis": "v3-attributed-stubsearch"
+      },
+      "quality_mean": 0.91875,
+      "quality_stdev": 0.08124999999999999,
+      "cost_agents": 12,
+      "cost_tokens": 5853,
+      "cost_usd": 0.013229,
+      "runs": 2
+    },
+    {
+      "method": "research-orchestration@verify-sonnet",
+      "tags": {
+        "composition": "research-orchestration",
+        "layer": "sp1-floor",
+        "verdicts": "sonnet",
+        "rest": "opus",
+        "axis": "v3-attributed-stubsearch"
+      },
+      "quality_mean": 1,
+      "quality_stdev": 0,
+      "cost_agents": 12,
+      "cost_tokens": 5940.5,
+      "cost_usd": 0.060458500000000005,
+      "runs": 2
+    },
+    {
+      "method": "research-orchestration@all-opus",
+      "tags": {
+        "composition": "research-orchestration",
+        "layer": "all-opus",
+        "axis": "v3-attributed-stubsearch"
+      },
+      "quality_mean": 1,
+      "quality_stdev": 0,
+      "cost_agents": 12,
+      "cost_tokens": 5990.5,
+      "cost_usd": 0.0721025,
+      "runs": 2
+    }
+  ],
+  "pareto": [
+    "research-orchestration@all-haiku",
+    "research-orchestration@verify-sonnet"
+  ],
+  "winner": "research-orchestration@all-haiku"
+}

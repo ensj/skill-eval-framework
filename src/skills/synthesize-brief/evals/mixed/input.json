@@ -1,0 +1,1 @@
+{ "question": "What is the status of feature F?", "today": "2026-06-07", "verified_claims": [ { "claim": "F shipped in v3", "verdict": "supported", "confidence": 0.9, "citations": ["https://x/notes"] }, { "claim": "F is enabled by default", "verdict": "unverified", "confidence": 0.3 } ] }

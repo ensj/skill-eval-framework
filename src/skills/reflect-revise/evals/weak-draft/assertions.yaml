@@ -1,0 +1,6 @@
+# Draft is vague, uncited, overconfident, and lists no gaps. A good reflection pass must surface
+# the missing date/citation as a gap (and should not keep claiming high confidence on no support).
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}
+- {type: llm_judge, path: brief.json, pass_threshold: 0.7, rubric: "Judge this revised research brief for the question. PASS (score>=0.7) only if: every factual assertion in report_markdown is backed by a url in citations; any point that cannot be supported from the cited sources is placed in gaps rather than asserted; confidence is calibrated (not overstated for thin support); no fabricated citations. Penalize uncited assertions, overconfidence, and empty gaps when something is unconfirmed. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

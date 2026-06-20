@@ -1,0 +1,44 @@
+{
+  "skillId": "synthesize-brief",
+  "variant": "v1-baseline",
+  "top_tier": "opus",
+  "status": "top_only",
+  "certified_tier": "opus",
+  "perTier": [
+    {
+      "tier": "haiku",
+      "mean": 0.9026744186046511,
+      "n": 43,
+      "ci_vs_top": {
+        "lo": 0.023214285714285746,
+        "hi": 0.0844047619047619,
+        "nPairs": 42
+      },
+      "outcome": "winner"
+    },
+    {
+      "tier": "sonnet",
+      "mean": 0.9063086419753091,
+      "n": 45,
+      "ci_vs_top": {
+        "lo": 0.014250841750841759,
+        "hi": 0.08750420875420878,
+        "nPairs": 44
+      },
+      "outcome": "winner"
+    },
+    {
+      "tier": "opus",
+      "mean": 0.9515909090909097,
+      "n": 44,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0,
+        "nPairs": 0
+      },
+      "outcome": "tie"
+    }
+  ],
+  "n_final": 132,
+  "frozen_at": "2026-06-12"
+}

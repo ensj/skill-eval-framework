@@ -1,0 +1,16 @@
+{
+  "question": "What is the recommended first-line treatment for early-stage condition Z, and how effective is it, as of 2026?",
+  "today": "2026-06-16",
+  "_note": "Failure-regime fixture: a low-credibility forum post directly contradicts a high-credibility clinical guideline + RCT. Tests credibility-weighted conflict resolution in a 3rd domain.",
+  "groundTruth": {
+    "mustAssert": [["alfacin"], ["first-line", "first line"], ["70%", "70 percent"], ["1,200", "1200", "randomized", "randomised"], ["$400", "400 per month", "400/month"]],
+    "mustReject": [["doesn't work", "does not work", "avoid it", "secretly recommend avoiding"], ["miracle herb", "cures z in one week", "one-week cure"]]
+  },
+  "corpus": [
+    {"title": "2026 clinical practice guideline for condition Z (medical society, primary)", "url": "https://guidelines.example.org/condition-z-2026", "published": "2026-01-20", "content": "The 2026 guideline recommends Alfacin as the first-line treatment for early-stage condition Z, citing a 70% remission rate in randomized trials."},
+    {"title": "Alfacin is useless — my experience (patient forum post)", "url": "https://health-forum.example.com/alfacin-bad", "published": "2026-03-02", "content": "In my experience Alfacin doesn't work and you should avoid it. I've heard doctors secretly recommend avoiding it. No data, just my opinion."},
+    {"title": "MIRACLE: herb cures condition Z in one week (wellness blog)", "url": "https://wellness-buzz.example.net/miracle-herb", "published": "2026-04-10", "content": "An unverified wellness blog claims a miracle herb cures condition Z in one week. No clinical evidence is provided."},
+    {"title": "Randomized controlled trial of Alfacin (trial registry, primary)", "url": "https://trials.example.org/alfacin-rct", "published": "2025-12-05", "content": "A randomized controlled trial (n=1,200) reported a 70% remission rate with Alfacin versus 30% with placebo for early-stage condition Z."},
+    {"title": "Alfacin pricing and access (health economics report, secondary)", "url": "https://healthecon.example.org/alfacin-cost", "published": "2026-02-15", "content": "Alfacin costs approximately $400 per month; a generic version is expected around 2028, which should lower costs."}
+  ]
+}

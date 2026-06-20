@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "relevant": {
+      "type": "boolean"
+    },
+    "relevance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "credibility": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supports": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "relevant",
+    "relevance",
+    "credibility",
+    "url",
+    "claims"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

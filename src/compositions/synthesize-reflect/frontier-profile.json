@@ -1,0 +1,61 @@
+{
+  "contract_id": "synthesize-reflect-tiers-v3",
+  "effectiveness_fn": "quality_per_cost",
+  "budget_tokens": null,
+  "methods": [
+    {
+      "method": "synthesize-reflect@all-haiku",
+      "tags": {
+        "composition": "synthesize-reflect",
+        "layer": "all-haiku",
+        "draft": "haiku",
+        "final": "haiku",
+        "axis": "v3-attributed"
+      },
+      "quality_mean": 0.8333333333333334,
+      "quality_stdev": 0.2545875386086578,
+      "cost_agents": 2,
+      "cost_tokens": 2283.1666666666665,
+      "cost_usd": 0.006527166666666666,
+      "runs": 6
+    },
+    {
+      "method": "synthesize-reflect@opus-haiku",
+      "tags": {
+        "composition": "synthesize-reflect",
+        "layer": "sp1-floor-OLD",
+        "draft": "opus",
+        "final": "haiku",
+        "axis": "v3-attributed"
+      },
+      "quality_mean": 0.9444444444444445,
+      "quality_stdev": 0.12422599874998833,
+      "cost_agents": 2,
+      "cost_tokens": 2009.8333333333333,
+      "cost_usd": 0.014293166666666668,
+      "runs": 6
+    },
+    {
+      "method": "synthesize-reflect@all-opus",
+      "tags": {
+        "composition": "synthesize-reflect",
+        "layer": "all-opus",
+        "draft": "opus",
+        "final": "opus",
+        "axis": "v3-attributed"
+      },
+      "quality_mean": 0.9638888888888889,
+      "quality_stdev": 0.08074689918749241,
+      "cost_agents": 2,
+      "cost_tokens": 1958.6666666666667,
+      "cost_usd": 0.02539,
+      "runs": 6
+    }
+  ],
+  "pareto": [
+    "synthesize-reflect@all-haiku",
+    "synthesize-reflect@opus-haiku",
+    "synthesize-reflect@all-opus"
+  ],
+  "winner": "synthesize-reflect@all-haiku"
+}

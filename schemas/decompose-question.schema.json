@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "sub_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "search_queries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 2
+    },
+    "freshness": {
+      "type": "string",
+      "enum": [
+        "breaking",
+        "recent",
+        "stable"
+      ]
+    }
+  },
+  "required": [
+    "sub_questions",
+    "search_queries",
+    "freshness"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

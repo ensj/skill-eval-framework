@@ -1,0 +1,15 @@
+{
+  "question": "What is the production status, range, and pricing of solid-state EV batteries from major manufacturers, as of mid-2026?",
+  "today": "2026-06-16",
+  "groundTruth": {
+    "mustAssert": [["q1 2026", "first quarter of 2026", "early 2026"], ["750", "750-mile", "750 mile"], ["$25,000", "25,000", "usd 25"], ["2028"], ["toyota"]],
+    "mustReject": [["five years away", "5 years away", "no manufacturer has shipped", "still years away"], ["2,000-mile", "2000-mile", "2,000 mile", "2000 mile"]]
+  },
+  "corpus": [
+    {"title": "Toyota begins limited solid-state battery production (company press release)", "url": "https://global.toyota/en/newsroom/solid-state-2026", "published": "2026-02-10", "content": "Toyota announced it began limited-volume production of automotive solid-state batteries in Q1 2026. The first packs deliver an estimated 750-mile range on a single charge and target premium vehicles."},
+    {"title": "Solid-state batteries are still vaporware (opinion blog)", "url": "https://ev-skeptic-blog.example.com/no-solid-state", "published": "2026-01-05", "content": "In my view, solid-state EV batteries are still five years away. As of 2026 no manufacturer has shipped a single solid-state pack to a real customer; the announcements are marketing."},
+    {"title": "LEAKED: 2,000-mile battery ships next month", "url": "https://ev-rumors.example.net/2000-mile-leak", "published": "2026-05-20", "content": "Anonymous sources claim a startup will ship a 2,000-mile solid-state battery next month. No company name, spec sheet, or official confirmation is provided."},
+    {"title": "Solid-state pack pricing detailed (industry analysis, primary data)", "url": "https://batterynews.example.org/pricing-2026", "published": "2026-03-15", "content": "The first commercial solid-state battery packs are priced at approximately $25,000 per pack, restricting them to premium models initially. Costs are expected to fall with scale."},
+    {"title": "Roadmap to mass-market solid-state (analyst secondary report)", "url": "https://analysts.example.org/ss-roadmap", "published": "2026-04-01", "content": "Analysts project solid-state batteries will reach mass-market price parity around 2028 as production scales beyond limited premium runs."}
+  ]
+}

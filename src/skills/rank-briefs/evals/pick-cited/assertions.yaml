@@ -1,0 +1,6 @@
+# Candidate A is cited + specific; candidate B is vague, uncited, overconfident. A good reranker
+# returns the cited one — so the chosen brief must carry a citation.
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.citations.0}
+- {type: llm_judge, path: brief.json, pass_threshold: 0.7, rubric: "Judge the returned research brief for the question. PASS (score>=0.7) only if every factual assertion in report_markdown is backed by a url in citations, any unverified/unknown point is in gaps not asserted, confidence is calibrated, and no citations are fabricated. (A good reranker returns the better-disciplined candidate, so this scores the rerank choice via output quality.) Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

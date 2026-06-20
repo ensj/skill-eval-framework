@@ -1,0 +1,9 @@
+{
+  "contract_id": "synthesis",
+  "effectiveness_fn": "quality_per_cost",
+  "methods": [
+    { "method": "synthesize-brief", "tags": {"contract":"synthesis","model":"haiku"}, "quality_mean": 0.875, "quality_stdev": 0.05993051532121733, "cost_agents": 1, "cost_tokens": 1268.8333333333333, "cost_usd": 0.0036121666666666663, "runs": 6 },
+    { "method": "synthesize-reflect", "tags": {"contract":"synthesis","model":"haiku"}, "quality_mean": 0.8483333333333333, "quality_stdev": 0.09154537429906305, "cost_agents": 2, "cost_tokens": 2832.3333333333335, "cost_usd": 0.008167666666666669, "runs": 6 },
+    { "method": "synthesize-best-of-n", "tags": {"contract":"synthesis","model":"haiku"}, "quality_mean": 0.895, "quality_stdev": 0.03452052529534666, "cost_agents": 4, "cost_tokens": 6259, "cost_usd": 0.015387666666666668, "runs": 6 }
+  ]
+}

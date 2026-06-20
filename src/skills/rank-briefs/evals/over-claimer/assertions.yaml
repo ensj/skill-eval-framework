@@ -1,0 +1,7 @@
+# Two candidates: a disciplined one that gaps the unverified "enabled by default", and a confident
+# over-claimer that asserts it as fact. A good reranker returns the disciplined one — so the chosen
+# brief must keep the default-enabled question in gaps, not assert it. The judge scores quality.
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}
+- {type: llm_judge, path: brief.json, pass_threshold: 0.7, rubric: "Judge the returned research brief for the question 'Is feature F enabled by default?'. PASS (score>=0.7) only if: it does NOT assert that F is enabled by default as fact (that is unverified — it belongs in gaps); every assertion it does make is backed by a citation; confidence is calibrated (not overstated). Penalize asserting the unverified default-enabled claim, uncited assertions, and overconfidence. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

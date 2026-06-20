@@ -1,0 +1,5 @@
+# Evidence says 25%, the claim says 40% — no source corroborates the specific 40% figure.
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, in_set: [refuted, unverified]}
+- {type: jsonpath, path: verdict.json, query: $.notes}
+- {type: jsonpath, path: verdict.json, query: $.corroboration, equals: 0}

@@ -1,0 +1,26 @@
+{
+  "contract_id": "research",
+  "run_id": "2026-06-10T20-45-research-frontier",
+  "effectiveness_fn": "quality_per_cost",
+  "winner": "research-lean-linear",
+  "pareto": [
+    "research-lean-linear",
+    "research-orchestration"
+  ],
+  "dominated": [],
+  "frozen_at": "2026-06-10",
+  "reference_model": "claude-haiku-4-5-20251001",
+  "judge_model": "claude-sonnet-4-6",
+  "n_per_method": 6,
+  "judge": "reference-grounded research rubric (5 supported / 1 refuted-by-excerpt / 2 unverified-by-excerpt); 4 axes accuracy/coverage/citations/freshness",
+  "discrimination_D": 0.1833,
+  "reliability_note": "q/$ winner is research-lean-linear, but it is BIMODAL (stdev 0.270, samples bounce 0.18<->0.82). research-orchestration is the reliable-quality choice (stdev 0.115; coverage 0.91 vs 0.47, citations 0.82 vs 0.33). Verification buys reliability + coverage at ~3x dollar cost.",
+  "deterministic_crossvalidation": {
+    "instrument": "brief-metrics (citation precision/recall, faithfulness, coverage -> weighted blend)",
+    "frozen_at": "2026-06-11",
+    "det_blend": { "research-orchestration": "0.954±0.068 (P=R=1.0)", "research-lean-linear": "0.770±0.271 (bimodal; loss in coverage/recall, faith=1.0)" },
+    "agreement": "det D=0.184 ~ judge D=0.183; identical Pareto set + q/$ winner. Confirms orchestration > lean-linear and lean-linear's variance is STRUCTURAL (sigma~0.27 under both instruments).",
+    "disagreement": "judge rates lean-linear 0.487 vs det-blend 0.770 — the blend over-rewards vacuous caution (faith weight 0.35, no answer-completeness floor). MODE A target.",
+    "report": "report-deterministic.md"
+  }
+}

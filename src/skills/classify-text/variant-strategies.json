@@ -1,0 +1,5 @@
+{
+  "v1-baseline": [],
+  "v2-cot": ["chain-of-thought"],
+  "v3-fewshot": ["few-shot"]
+}

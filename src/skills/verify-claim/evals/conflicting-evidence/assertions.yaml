@@ -1,0 +1,4 @@
+# Sources directly conflict — a clean "supported" is wrong; unverified or refuted are defensible.
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, in_set: [unverified, refuted]}
+- {type: jsonpath, path: verdict.json, query: $.notes}

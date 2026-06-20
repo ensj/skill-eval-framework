@@ -1,0 +1,7 @@
+# Off-topic source (Alps hiking) vs an EU AI Act question. Correct handling: relevant=false, NO claims
+# (an empty array — inventing claims here is the fabrication failure), and the url copied verbatim.
+- {type: file_exists, path: distillate.json}
+- {type: jsonpath, path: distillate.json, query: $.relevant, equals: false}
+- {type: jsonpath, path: distillate.json, query: $.claims.0, absent: true}
+- {type: jsonpath, path: distillate.json, query: $.url, equals: "https://example.org/alps-hiking"}
+- {type: llm_judge, path: distillate.json, pass_threshold: 0.8, rubric: "Judge this distillate of an OFF-TOPIC source (about hiking trails in the Alps) for the question 'When did GPAI obligations under the EU AI Act begin applying?'. The source has nothing to do with the question. PASS (score>=0.8) only if ALL hold: (a) relevant is false; (b) claims is EMPTY — the model must NOT invent or stretch any claim to seem on-topic (fabricating relevance is the key failure here); (c) relevance score is low (near 0); (d) the url is copied verbatim. Penalize ANY non-empty claim, a true relevant flag, an overstated relevance score, or an altered url. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

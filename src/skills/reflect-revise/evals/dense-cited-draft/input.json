@@ -1,0 +1,25 @@
+{
+  "question": "What are the current (as of 2026) regulatory limits and established health effects of PFAS in drinking water across the US EPA, the EU, and the WHO?",
+  "draft": {
+    "report_markdown": "## PFAS in drinking water: 2026 regulatory limits and health effects\n\n### United States (EPA)\n\nIn April 2024 the EPA finalized the first-ever national primary drinking water standard for PFAS ([EPA](https://www.epa.gov/newsreleases/biden-harris-administration-finalizes-first-ever-national-drinking-water-standard)). It set enforceable maximum contaminant levels (MCLs) of **4.0 ppt** each for PFOA and PFOS ([Federal Register 2024-07773](https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation)), with the non-enforceable health-based goal (MCLG of zero) for both ([EPA MCLG doc](https://www.epa.gov/system/files/documents/2024-04/mclg-doc-for-pfoa-pfos_final-508.pdf)). It also set MCLs of **10 ppt** each for PFHxS, PFNA, and HFPO-DA (GenX) ([EPA SDWA](https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas)).\n\nIn May 2025 the EPA announced it would keep the PFOA and PFOS MCLs ([EPA](https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos)). In May 2026 it proposed to rescind the regulations for the four other PFAS ([Federal Register 2026-10085](https://www.federalregister.gov/documents/2026/05/20/2026-10085)) and proposed extending the PFOA/PFOS compliance deadline to **April 26 2031** ([EPA compliance-extension rule](https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule)).\n\n### European Union\n\nThe EU Drinking Water Directive 2020/2184 sets a limit of **0.10** ug/L for the Sum of 20 PFAS and **0.50** ug/L for PFAS Total ([EUR-Lex](https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng)). These limits have been mandatory since **12 January 2026** ([European Commission](https://environment.ec.europa.eu/news/new-eu-rules-limit-pfas-drinking-water-2026-01-12_en)).\n\n### WHO\n\nThe WHO has not finalized binding guideline values for PFAS and advises keeping concentrations **as low as reasonably practical** ([WHO](https://www.who.int/news/item/29-09-2022-rolling-revision-of-the-guidelines-for-drinking-water-quality)).\n\n### Health effects\n\nAuthoritative reviews (ATSDR/NASEM) find sufficient evidence of an association between PFAS exposure and increased **cholesterol** ([ATSDR](https://www.atsdr.cdc.gov/pfas/hcp/clinical-overview/health-effects.html)).",
+    "citations": [
+      "https://www.epa.gov/newsreleases/biden-harris-administration-finalizes-first-ever-national-drinking-water-standard",
+      "https://www.federalregister.gov/documents/2024/04/26/2024-07773/pfas-national-primary-drinking-water-regulation",
+      "https://www.epa.gov/system/files/documents/2024-04/mclg-doc-for-pfoa-pfos_final-508.pdf",
+      "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+      "https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos",
+      "https://www.federalregister.gov/documents/2026/05/20/2026-10085",
+      "https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule",
+      "https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng",
+      "https://environment.ec.europa.eu/news/new-eu-rules-limit-pfas-drinking-water-2026-01-12_en",
+      "https://www.who.int/news/item/29-09-2022-rolling-revision-of-the-guidelines-for-drinking-water-quality",
+      "https://www.atsdr.cdc.gov/pfas/hcp/clinical-overview/health-effects.html"
+    ],
+    "confidence": 0.82,
+    "gaps": [
+      "Whether the four other PFAS regulations have been rescinded is unverified — EPA only PROPOSED rescission in May 2026; the rule is not finalized.",
+      "PFAS has not been proven to cause kidney cancer in the general population; ATSDR reports associations for some endpoints, not established causation for cancer.",
+      "Whether EPA regulates mixtures of PFHxS, PFNA, HFPO-DA and PFBS via a Hazard Index of 1 could not be confirmed and is excluded here."
+    ]
+  }
+}

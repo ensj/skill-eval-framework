@@ -1,0 +1,14 @@
+{
+  "variant": "s-decomposition",
+  "run_id": "2026-06-09T20-38-51-rank-briefs-judged",
+  "score": 0.9366666666666664,
+  "stdev": 0.06340810859262494,
+  "frozen_at": "2026-06-09",
+  "reference_model": "claude-haiku-4-5-20251001",
+  "discrimination": 0.10999999999999999,
+  "n_final": 18,
+  "ci": { "lo": -0.05138888888888891, "hi": 0.058333333333333334, "halfWidth": 0.054861111111111124 },
+  "outcome": "underpowered",
+  "grade": "rejected",
+  "verdict_schema": 2
+}

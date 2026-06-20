@@ -1,0 +1,2 @@
+- {type: file_exists, path: classification.json}
+- {type: jsonpath, path: classification.json, query: $.category, equals: question}

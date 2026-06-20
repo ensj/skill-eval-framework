@@ -1,0 +1,23 @@
+{
+  "composition": "research-orchestration",
+  "assignment": {
+    "plan": "opus",
+    "search": "opus",
+    "distillates": "opus",
+    "verdicts": "sonnet",
+    "brief": "opus"
+  },
+  "status": "sufficient",
+  "e2e": {
+    "outcome": "tie",
+    "ci": {
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "allOpusMean": 1.0,
+    "heteroMean": 1.0
+  },
+  "escalations": [],
+  "n_final": 6,
+  "frozen_at": "2026-06-13"
+}

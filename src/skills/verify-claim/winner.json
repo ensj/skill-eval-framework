@@ -1,0 +1,10 @@
+{
+  "variant": "v1-baseline",
+  "run_id": "2026-06-08T10-39-03-verify-claim-6case",
+  "score": 1,
+  "stdev": 0,
+  "frozen_at": "2026-06-08",
+  "reference_model": "claude-haiku-4-5-20251001",
+  "discrimination": 0,
+  "grade": "rejected"
+}

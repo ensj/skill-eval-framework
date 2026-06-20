@@ -1,0 +1,17 @@
+{
+  "skill_id": "verify-claim",
+  "success_bar": 0.9,
+  "variance_ceiling": 0.15,
+  "ladder": [
+    {
+      "model": "haiku",
+      "winner": "v1-baseline",
+      "winner_mean": 1,
+      "stdev": 0,
+      "top_mean": 1,
+      "top_stdev": 0,
+      "sufficient": true
+    }
+  ],
+  "lives_at": "haiku"
+}

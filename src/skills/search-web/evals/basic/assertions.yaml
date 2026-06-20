@@ -1,0 +1,4 @@
+# Structural only — search hits the live web, so exact sources are non-deterministic.
+- {type: file_exists, path: sources.json}
+- {type: jsonpath, path: sources.json, query: $.sources.0.url}
+- {type: jsonpath, path: sources.json, query: $.sources.0.content}

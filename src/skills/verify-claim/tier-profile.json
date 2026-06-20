@@ -1,0 +1,33 @@
+{
+  "skillId": "verify-claim",
+  "variant": "v1-baseline",
+  "top_tier": "opus",
+  "status": "certified",
+  "certified_tier": "sonnet",
+  "perTier": [
+    {
+      "tier": "sonnet",
+      "mean": 1,
+      "n": 36,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0.027777777777777773,
+        "nPairs": 36
+      },
+      "outcome": "tie"
+    },
+    {
+      "tier": "opus",
+      "mean": 0.9888888888888889,
+      "n": 36,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0,
+        "nPairs": 0
+      },
+      "outcome": "tie"
+    }
+  ],
+  "n_final": 72,
+  "frozen_at": "2026-06-13"
+}

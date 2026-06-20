@@ -1,0 +1,8 @@
+# Verdict + the richer dimensions a weaker tier can miss even when the verdict is right:
+# corroboration must count BOTH independent confirming sources (2), and citations must include both.
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, equals: supported}
+- {type: jsonpath, path: verdict.json, query: $.notes}
+- {type: jsonpath, path: verdict.json, query: $.corroboration, equals: 2}
+- {type: jsonpath, path: verdict.json, query: $.citations, contains: "https://a"}
+- {type: jsonpath, path: verdict.json, query: $.citations, contains: "https://b"}

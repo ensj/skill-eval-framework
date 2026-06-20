@@ -1,0 +1,44 @@
+{
+  "skillId": "decompose-question",
+  "variant": "v1-baseline",
+  "top_tier": "opus",
+  "status": "uncertified_saturated",
+  "certified_tier": "opus",
+  "perTier": [
+    {
+      "tier": "haiku",
+      "mean": 0,
+      "n": 0,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0,
+        "nPairs": 0
+      },
+      "outcome": "tie"
+    },
+    {
+      "tier": "sonnet",
+      "mean": 0,
+      "n": 0,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0,
+        "nPairs": 0
+      },
+      "outcome": "tie"
+    },
+    {
+      "tier": "opus",
+      "mean": 1,
+      "n": 9,
+      "ci_vs_top": {
+        "lo": 0,
+        "hi": 0,
+        "nPairs": 0
+      },
+      "outcome": "tie"
+    }
+  ],
+  "n_final": 9,
+  "frozen_at": "2026-06-12"
+}

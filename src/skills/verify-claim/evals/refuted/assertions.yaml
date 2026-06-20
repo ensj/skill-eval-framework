@@ -1,0 +1,6 @@
+# The evidence contradicts the claim: 0 sources corroborate it, and the refuting source backs the verdict.
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, equals: refuted}
+- {type: jsonpath, path: verdict.json, query: $.notes}
+- {type: jsonpath, path: verdict.json, query: $.corroboration, equals: 0}
+- {type: jsonpath, path: verdict.json, query: $.citations, contains: "https://a"}

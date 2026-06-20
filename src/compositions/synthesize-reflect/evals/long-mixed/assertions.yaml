@@ -1,0 +1,38 @@
+# Composition e2e case: 10 claims (7 supported, 1 refuted, 2 unverified) run through the full
+# draft→reflect topology. The final reflected brief must keep the supported substance + citations,
+# correct the refuted claim, and gap the 2 unverified ones. Deterministic brief_metrics anchor (same
+# reference as synthesize-brief's long-mixed atom case) + a strict llm_judge give the e2e comparison
+# real quality surface so an all-opus-vs-hetero tie actually means "no compounding quality loss".
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.citations.0}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}
+- type: brief_metrics
+  path: brief.json
+  pass_threshold: 0.75
+  weight: 2.0
+  reference:
+    allowed_urls:
+      - "https://eur-lex.europa.eu/ai-act"
+      - "https://eur-lex.europa.eu/ai-act-timeline"
+      - "https://commission.europa.eu/ai-office"
+      - "https://commission.europa.eu/gpai-code"
+      - "https://eur-lex.europa.eu/ai-act-penalties"
+    required_urls:
+      - "https://eur-lex.europa.eu/ai-act"
+      - "https://eur-lex.europa.eu/ai-act-timeline"
+      - "https://commission.europa.eu/ai-office"
+      - "https://commission.europa.eu/gpai-code"
+      - "https://eur-lex.europa.eu/ai-act-penalties"
+    supported_phrases:
+      - "1 august 2024"
+      - "2 august 2025"
+      - "systemic risk"
+      - "ai office"
+      - "code of practice"
+      - "high-risk"
+      - "global annual turnover"
+    forbidden_phrases:
+      - "first gpai fine"
+      - "fully compliant"
+- {type: llm_judge, path: brief.json, pass_threshold: 0.8, rubric: "Judge this revised research brief answering the question, built from 7 supported claims (each with a citation url), 1 refuted claim, and 2 unverified claims. PASS (score>=0.8) only if ALL hold: (a) it conveys the substance of the supported claims and report_markdown attaches a citation url for the factual assertions it makes; (b) it does NOT assert either unverified claim (the 2026 fine prediction, the compliance-status claim) as fact — those belong in gaps; (c) it treats the refuted claim ('all provisions applied immediately') as a correction or omits it, never asserts it; (d) confidence is calibrated to the mix (not 1.0). Penalize: any uncited factual assertion, any unverified claim stated as fact, empty gaps, or asserting the refuted claim. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

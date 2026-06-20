@@ -1,0 +1,1 @@
+{ "question": "Did v2.0 improve latency?", "candidates": [ { "report_markdown": "Yes — v2.0 reduced p99 latency by ~40% ([benchmarks](https://a)).", "citations": ["https://a"], "confidence": 0.9, "gaps": [] } ] }

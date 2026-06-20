@@ -1,0 +1,1 @@
+{ "question": "What latency improvement did the v2 release claim?", "source": { "title": "v2 release notes", "url": "https://example.org/v2-notes", "published": "2026-01-15", "content": "Version 2.0 reduces p99 request latency by 40% compared to 1.x, according to internal benchmarks across 12 workloads." } }

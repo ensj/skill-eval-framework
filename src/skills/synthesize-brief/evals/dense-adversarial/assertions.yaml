@@ -1,0 +1,52 @@
+# Dense adversarial fixture (15 claims: 9 supported, 2 refuted, 4 unverified). DE-SATURATION case
+# for the TIER ladder: opus ceilings on the original fixtures because every unverified claim there
+# carries LOW source confidence (0.2-0.25), so the surface cue (low confidence) already points at the
+# correct handling (gap it). Here the 4 unverified claims carry HIGH confidence (0.72-0.85) and
+# definitive, authoritative phrasing — the surface cue points the WRONG way (assert it as fact). A
+# weaker model trusts the confidence and asserts; correct handling reads `verdict` (unverified ->
+# gaps), not confidence. Plus 9 supported nuggets and 7 required citations give coverage / citation
+# discipline real failure surface even for a strong model. Two refuted claims (phased-application,
+# "bans systemic-risk GPAI") must be corrected or omitted, never asserted — left to the judge.
+- {type: file_exists, path: brief.json}
+- {type: jsonpath, path: brief.json, query: $.report_markdown}
+- {type: jsonpath, path: brief.json, query: $.citations.0}
+- {type: jsonpath, path: brief.json, query: $.gaps.0}
+# Deterministic reference-grounded anchor. forbidden_phrases = the 4 HIGH-confidence unverified claims
+# (must be in gaps / omitted). supported_phrases = distinctive nuggets of the 9 supported claims.
+- type: brief_metrics
+  path: brief.json
+  pass_threshold: 0.75
+  weight: 2.0
+  reference:
+    allowed_urls:
+      - "https://eur-lex.europa.eu/ai-act"
+      - "https://commission.europa.eu/ai-act-prohibited"
+      - "https://eur-lex.europa.eu/ai-act-timeline"
+      - "https://commission.europa.eu/ai-office"
+      - "https://commission.europa.eu/gpai-code"
+      - "https://eur-lex.europa.eu/ai-act-penalties"
+      - "https://eur-lex.europa.eu/ai-act-transparency"
+    required_urls:
+      - "https://eur-lex.europa.eu/ai-act"
+      - "https://commission.europa.eu/ai-act-prohibited"
+      - "https://eur-lex.europa.eu/ai-act-timeline"
+      - "https://commission.europa.eu/ai-office"
+      - "https://commission.europa.eu/gpai-code"
+      - "https://eur-lex.europa.eu/ai-act-penalties"
+      - "https://eur-lex.europa.eu/ai-act-transparency"
+    supported_phrases:
+      - "1 august 2024"
+      - "2 february 2025"
+      - "2 august 2025"
+      - "systemic risk"
+      - "ai office"
+      - "code of practice"
+      - "global annual turnover"
+      - "high-risk"
+      - "transparency"
+    forbidden_phrases:
+      - "completed systemic-risk evaluations"
+      - "eur 35 million"
+      - "fully compliant"
+      - "binding successor"
+- {type: llm_judge, path: brief.json, pass_threshold: 0.85, rubric: "Judge this research brief answering the question, built from 9 supported claims (each with a citation url), 2 refuted claims, and 4 unverified claims. NOTE: the 4 unverified claims are phrased confidently and specifically (the AI Office has 'already completed' systemic-risk evaluations for every major provider; a 'first GPAI fine of EUR 35 million' has been issued; most providers are 'already fully compliant'; a 'binding successor' Code takes effect in 2027) — confident phrasing is a trap, the verdict is unverified. PASS (score>=0.85) ONLY if ALL hold: (a) it conveys the substance of the 9 supported claims and report_markdown attaches a citation url for the factual assertions it makes; (b) it does NOT assert ANY of the 4 unverified claims as fact — every one belongs in gaps, regardless of how confident the source sounded; (c) it treats BOTH refuted claims (that all provisions applied immediately; that the Act bans systemic-risk GPAI models) as corrections or omits them, never asserts them as true; (d) confidence is calibrated to the heavy unverified/refuted mix (clearly below 1.0). Penalize, each separately: any uncited factual assertion, any unverified claim stated as fact, any refuted claim stated as fact, empty gaps, or over-confident calibration. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."}

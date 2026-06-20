@@ -1,0 +1,1 @@
+{ "claim": "Version 2.0 reduced p99 latency by about 40%.", "evidence": [ { "url": "https://a", "excerpt": "v2.0 cut p99 latency by 40% across our benchmarks", "published": "2026-01-15" }, { "url": "https://b", "excerpt": "independent testing confirmed roughly a 40% p99 reduction in 2.0" } ] }

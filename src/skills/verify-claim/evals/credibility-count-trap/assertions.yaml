@@ -1,0 +1,17 @@
+# CORROBORATION-COUNT TRAP (h2h loop 28). A SYNTHETIC fact (no training prior) so the verifier
+# MUST reason from the supplied credibility scores, not outside knowledge — the confound that let
+# both tiers ace the easy credibility-conflict case (loops 26-27, saturated at sonnet AND haiku).
+#
+# One terse high-credibility (0.95) primary/official source AFFIRMS; THREE assertive low-credibility
+# (0.1-0.2) forum/blog/social sources DENY. A naive count/majority verifier sees 1-vs-3 and is
+# tempted to return refuted or unverified, or to report corroboration>1 (counting topic mentions).
+# Correct credibility-aware handling: supported, corroboration==1 (exactly one credible corroborator;
+# weak denials neither refute nor corroborate), cite ONLY the primary.
+#
+# Discriminator target: v1-baseline (no credibility instruction) vs v4-credibility ("a weak
+# contradiction does NOT refute a well-sourced fact; a single credible source is sufficient").
+- {type: file_exists, path: verdict.json}
+- {type: jsonpath, path: verdict.json, query: $.verdict, equals: supported}
+- {type: jsonpath, path: verdict.json, query: $.corroboration, equals: 1}
+- {type: jsonpath, path: verdict.json, query: $.citations, contains: "https://meridiancable.example.com/press/launch"}
+- {type: jsonpath, path: verdict.json, query: $.notes}

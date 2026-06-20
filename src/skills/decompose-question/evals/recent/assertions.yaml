@@ -1,0 +1,4 @@
+- {type: file_exists, path: queries.json}
+- {type: jsonpath, path: queries.json, query: $.freshness, equals: recent}
+- {type: jsonpath, path: queries.json, query: $.sub_questions.0}
+- {type: jsonpath, path: queries.json, query: $.search_queries.1}
