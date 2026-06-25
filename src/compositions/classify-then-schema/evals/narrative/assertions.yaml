@@ -1,3 +1,15 @@
+# Final artifact is schema.json. Structural checks PLUS content grading: without them any run passes
+# shape checks at ~1.0, so the e2e grade proves only well-formedness, not that the classification was
+# right or that the schema fits the input. The category anchor grades the upstream decision; the
+# llm_judge grades whether the schema models THIS kind of text.
+# Input text: "The river rose through the night, and by dawn the lower fields were under water." (a narrative)
 - {type: file_exists, path: schema.json}
 - {type: jsonpath, path: schema.json, query: $.type, equals: object}
 - {type: jsonschema, path: schema.json, schema: {type: object, required: [type, properties, required]}}
+# Content anchor: the upstream classification must be correct.
+- {type: jsonpath, path: classification.json, query: $.category, equals: narrative, weight: 1.5}
+- type: llm_judge
+  path: schema.json
+  pass_threshold: 0.75
+  weight: 2.0
+  rubric: "The input text is a NARRATIVE — a short account of events: 'The river rose through the night, and by dawn the lower fields were under water.' Judge whether schema.json is a JSON Schema that appropriately models a structured representation of such a narrative. PASS (score>=0.75) only if ALL hold: (a) it is a valid object schema (type:object, non-empty properties, a required array); (b) its properties are semantically appropriate to capture a narrative — e.g. setting/time, the events or sequence, entities/actors involved, and the outcome — not fields suited to a question or an instruction; (c) it reflects THIS narrative's content rather than generic boilerplate. Penalize: a schema modeling a question or a directive, or an empty/single-generic-field schema. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."
