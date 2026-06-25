@@ -1,3 +1,16 @@
+# Final artifact is schema.json. Structural checks PLUS content grading: without them an all-opus run
+# and any other run both pass shape checks at ~1.0, so the e2e grade proves only well-formedness, not
+# that the classification was right or that the schema actually fits the input. The category anchor
+# grades the upstream decision (which determines the whole pipeline); the llm_judge grades whether the
+# schema models THIS kind of text.
+# Input text: "Summarize the attached report in three bullet points and send it to the team." (an instruction)
 - {type: file_exists, path: schema.json}
 - {type: jsonpath, path: schema.json, query: $.type, equals: object}
 - {type: jsonschema, path: schema.json, schema: {type: object, required: [type, properties, required]}}
+# Content anchor: the upstream classification must be correct.
+- {type: jsonpath, path: classification.json, query: $.category, equals: instruction, weight: 1.5}
+- type: llm_judge
+  path: schema.json
+  pass_threshold: 0.75
+  weight: 2.0
+  rubric: "The input text is an INSTRUCTION — an imperative task: 'Summarize the attached report in three bullet points and send it to the team.' Judge whether schema.json is a JSON Schema that appropriately models a structured representation of such an instruction. PASS (score>=0.75) only if ALL hold: (a) it is a valid object schema (type:object, non-empty properties, a required array); (b) its properties are semantically appropriate to capture an instruction/task — e.g. the action(s) to perform, the target/object, recipients or destination, and constraints/format — not fields suited to a question or a story; (c) it reflects THIS instruction's content rather than generic boilerplate. Penalize: a schema modeling a question or a narrative, or an empty/single-generic-field schema. Return JSON {\"score\": <0-1>, \"pass\": <bool>, \"why\": \"<one line>\"}."
